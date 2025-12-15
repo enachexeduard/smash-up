@@ -48,9 +48,6 @@ const DashboardPage = () => {
             <h1 className="text-3xl font-black text-slate-900">{t('dashboardHeading')}</h1>
             <p className="text-slate-600">{t('dashboardSub')}</p>
           </div>
-          <Link to="/tournaments/new" className="primary-btn">
-            + {t('dashboardNew')}
-          </Link>
         </div>
 
         {loading ? (
