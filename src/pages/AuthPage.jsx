@@ -15,6 +15,24 @@ const AuthPage = () => {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
+  const getFriendlyErrorKey = (err) => {
+    const invalidCodes = [
+      'auth/invalid-credential',
+      'auth/wrong-password',
+      'auth/user-not-found',
+      'auth/invalid-email',
+    ]
+    const message = err?.message?.toLowerCase?.() || ''
+    const isInvalid =
+      invalidCodes.includes(err?.code) || message.includes('email sau parol') || message.includes('invalid credential')
+
+    if (mode === 'signin' && isInvalid) {
+      return 'authInvalidCredentials'
+    }
+
+    return 'errorGeneric'
+  }
+
   const onSubmit = async (e) => {
     e.preventDefault()
     setError('')
@@ -27,7 +45,7 @@ const AuthPage = () => {
       }
       navigate('/dashboard')
     } catch (err) {
-      setError(err.message || 'Ceva nu a mers bine')
+      setError(getFriendlyErrorKey(err))
     } finally {
       setLoading(false)
     }
@@ -109,7 +127,7 @@ const AuthPage = () => {
 
           {error && (
             <div className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700 ring-1 ring-red-100">
-              {error}
+              {t(error)}
             </div>
           )}
 

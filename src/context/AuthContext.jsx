@@ -94,7 +94,9 @@ export const AuthProvider = ({ children }) => {
     const users = readLocalUsers()
     const existing = users.find((u) => u.email === email && u.password === password)
     if (!existing) {
-      throw new Error('Email sau parolă greșite')
+      const error = new Error('Invalid credentials')
+      error.code = 'auth/invalid-credential'
+      throw error
     }
     writeLocalSession(existing)
     setUser(existing)
