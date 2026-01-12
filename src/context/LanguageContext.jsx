@@ -34,6 +34,7 @@ const translations = {
     authPassword: 'Password',
     authCreateAccount: 'Create Account',
     authLoading: 'Loading...',
+    authInvalidCredentials: 'Incorrect email or password. Please try again.',
 
     dashboardHeading: 'My Tournaments',
     dashboardSub: 'Create and manage your padel tournaments',
@@ -135,6 +136,7 @@ const translations = {
     authPassword: 'Parola',
     authCreateAccount: 'Creeaza cont',
     authLoading: 'Se incarca...',
+    authInvalidCredentials: 'Email sau parola incorecta. Incearca din nou.',
 
     dashboardHeading: 'Turneele mele',
     dashboardSub: 'Creeaza si gestioneaza turneele tale de padel',
